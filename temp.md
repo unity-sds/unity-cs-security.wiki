@@ -256,4 +256,4 @@ export const getJobCounts = () => (dispatch) => {
 
 ## Basic Example with Some U-SPS Components Integrated
 
-More details and screenshots about this are available at https://github.com/unity-sds/unity-cs/wiki/Unity-Security-Guidelines#basic-example-with-some-u-sps-components-integrated
+More details and screenshots of this example available at https://github.com/unity-sds/unity-cs/wiki/Unity-Security-Guidelines#basic-example-with-some-u-sps-components-integrated
