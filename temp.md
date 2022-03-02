@@ -71,3 +71,33 @@ docker run -p 8080:80 hysds_ui:latest
 ```
 
 
+## Code Changes Made to the Existing HySDS UI  
+
+1. Added a new 'src/App.js' file with following contents.
+
+```js
+import React from "react";
+import Routes from "./pages/Routes/index.jsx";
+import { Provider } from "react-redux";
+import store from "./redux/store";
+function App() {
+  return (
+      <Provider store={store}>
+        <Routes/>
+      </Provider>
+  );
+}
+export default App;
+
+```
+
+2. Updated the 'src/index.js' file as follows.
+
+```js
+import React from 'react';
+import ReactDOM from 'react-dom';
+import SecuredApp from './SecuredApp';
+
+ReactDOM.render(<SecuredApp />, document.getElementById('app'));
+
+```
