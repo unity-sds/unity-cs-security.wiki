@@ -24,64 +24,22 @@ This code sample implements Auth 2.0 Authorization Code Grant with the PKCE base
 - Node (>=6 & < 13) installed on machine
 - npm installed
 
-## Create config file
+## Update config file
 
-```bash
-# create config file (if developing locally)
-cp src/config/index.local-development.template.js src/config/index.js
-```
-
-set your Elasticsearch host:port + indices/aliases
+Update the following settings to match with your setup. 
 
 ```js
 // config/index.js
-exports.GRQ_ES_URL = "http://localhost:9200";
-exports.GRQ_ES_INDICES = "grq";
-.
-.
-.
-exports.MOZART_ES_URL = "http://localhost:9998";
-exports.MOZART_ES_INDICES = "job_status";
-```
 
-## Creating Tosca + Figaro config file(s)
+// Mozart's Rest API
+exports.MOZART_REST_API_BASE = "https://zr28r3w7g7.execute-api.us-east-2.amazonaws.com/dev/mozart_rest_api";
 
-both the `figaro` and `tosca` views in `hysds_ui` have their own configuration files to customize what the end users can see
+// Cognito configs
+exports.REACT_APP_LOGOUT_URL = "http://localhost:8080/logout";
+exports.REACT_APP_AUTH_CLIENT_ID = "Add Cognito client ID here";
+exports.REACT_APP_AUTH_REDIRECT_URI = "http://localhost:8080";
+exports.REACT_APP_AUTH_PROVIDER_URL = "https://unity-cs-sample-user-pool.auth.us-east-2.amazoncognito.com/oauth2";
 
-- filters in the sidebar
-- fields returned from `elasticsearch`
-- columns in the table view
-
-you can copy it straight to `src/config` or `symlink` it from another directory
-
-```bash
-cp src/config/figaro.template.js src/config/figaro.js
-cp src/config/tosca.template.js src/config/tosca.js
-```
-
-<b>NOTE:</b> when adding a new filter to the sidebar make sure to add it (`componentId`) to both `exports.FILTERS` and `exports.QUERY_LOGIC`:
-
-```js
-// config/figaro.js or config/tosca.js
-
-exports.FILTERS = [
-  ...
-  {
-    componentId: "foo",
-    dataField: "foo.keyword",
-    title: "foo",
-    type: "single",
-  },
-  ...
-];
-
-exports.QUERY_LOGIC = {
-  and: [
-    ...
-    "foo",
-    ...
-  ],
-};
 ```
 
 ## Building and Running application locally
@@ -112,5 +70,4 @@ docker build . -t hysds_ui:latest
 docker run -p 8080:80 hysds_ui:latest
 ```
 
-![Test Image 1](src/images/tosca.png)
 
